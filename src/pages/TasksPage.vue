@@ -8,13 +8,14 @@ import TaskListControls from '../components/TaskListControls.vue';
 import ThemeToggle from '../components/ThemeToggle.vue';
 import { useTasksStore } from '../store/tasks';
 import { useProjectsStore } from '../store/projects';
+import { persistenceState, retrySave } from '../services/persistence';
 import '../css/task-components.css';
 import '../css/task-list.css';
+import '../css/persistence.css';
 
 const taskStore = useTasksStore();
 const projectStore = useProjectsStore();
 
-// Для деструктуризації реактивного стану й getters використовуємо storeToRefs().
 const {
   tasks,
   visibleTasks,
@@ -27,7 +28,6 @@ const {
 
 const { projects, projectStats } = storeToRefs(projectStore);
 
-// Стан відкриття форми локальний: іншим сторінкам він не потрібен.
 const showForm = ref(false);
 const editingId = ref(null);
 const newProjectTitle = ref('');
@@ -36,6 +36,31 @@ const newProjectError = ref('');
 const editingTask = computed(
   () => tasks.value.find((task) => task.id === editingId.value) ?? null
 );
+
+const formattedSavedAt = computed(() => {
+  if (!persistenceState.lastSavedAt) return '';
+  const date = new Date(persistenceState.lastSavedAt);
+  if (Number.isNaN(date.getTime())) return '';
+  return new Intl.DateTimeFormat('uk-UA', {
+    day: '2-digit',
+    month: '2-digit',
+    year: 'numeric',
+    hour: '2-digit',
+    minute: '2-digit',
+    second: '2-digit',
+  }).format(date);
+});
+
+const saveMessage = computed(() => {
+  if (persistenceState.status === 'loading') return 'Завантаження локальних даних...';
+  if (persistenceState.status === 'saving') return 'Збереження змін у IndexedDB...';
+  if (persistenceState.status === 'saved') {
+    return formattedSavedAt.value
+      ? 'Усі зміни збережено в цьому браузері (' + formattedSavedAt.value + ').'
+      : 'Усі зміни збережено в цьому браузері.';
+  }
+  return persistenceState.error || 'Помилка локального збереження.';
+});
 
 function startCreate() {
   editingId.value = null;
@@ -75,6 +100,23 @@ function createProject() {
   newProjectError.value = '';
   selectedProject.value = project.id;
 }
+
+function exportJson() {
+  const payload = {
+    exportedAt: new Date().toISOString(),
+    projects: projects.value,
+    tasks: tasks.value,
+  };
+  const blob = new Blob([JSON.stringify(payload, null, 2)], {
+    type: 'application/json',
+  });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = 'taskflow-backup.json';
+  link.click();
+  URL.revokeObjectURL(url);
+}
 </script>
 
 <template>
@@ -89,13 +131,36 @@ function createProject() {
       <section class="tf3-hero">
         <div class="tf3-eyebrow">TASKFLOW / TASK MANAGER</div>
         <h1>Керування завданнями і проєктами</h1>
-        <p>Pinia забезпечує спільний стан між вкладками без перезавантаження.</p>
+        <p>Pinia керує станом, IndexedDB зберігає завдання та проєкти локально.</p>
+        <div class="tf5-actions tf5-new">
+          <button
+            type="button"
+            class="tf5-btn tf5-btn--primary"
+            @click="startCreate"
+          >
+            + Додати завдання
+          </button>
+          <button type="button" class="tf5-btn" @click="exportJson">
+            Експорт JSON
+          </button>
+        </div>
+      </section>
+
+      <section
+        class="tf7-persistence"
+        :class="'tf7-persistence--' + persistenceState.status"
+        role="status"
+        aria-live="polite"
+      >
+        <strong>Локальне збереження</strong>
+        <span>{{ saveMessage }}</span>
         <button
+          v-if="persistenceState.canRetry"
           type="button"
-          class="tf5-btn tf5-btn--primary tf5-new"
-          @click="startCreate"
+          class="tf5-btn"
+          @click="retrySave"
         >
-          + Додати завдання
+          Повторити збереження
         </button>
       </section>
 
