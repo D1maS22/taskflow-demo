@@ -5,10 +5,10 @@ import PriorityBadge from './PriorityBadge.vue';
 
 const props = defineProps({
   task: { type: Object, required: true },
-  editable: { type: Boolean, default: false },
+  showManagementActions: { type: Boolean, default: false },
 });
 
-const emit = defineEmits(['status-change', 'priority-change', 'edit']);
+const emit = defineEmits(['status-change', 'priority-change', 'edit', 'delete']);
 
 const statusSequence = ['todo', 'progress', 'done'];
 const prioritySequence = ['low', 'medium', 'high'];
@@ -34,18 +34,18 @@ const formattedDate = computed(() => {
 });
 
 function changeStatus() {
-  const index = statusSequence.indexOf(props.task.status);
+  const currentIndex = statusSequence.indexOf(props.task.status);
   emit('status-change', {
     id: props.task.id,
-    status: statusSequence[(index + 1) % statusSequence.length],
+    status: statusSequence[(currentIndex + 1) % statusSequence.length],
   });
 }
 
 function changePriority() {
-  const index = prioritySequence.indexOf(props.task.priority);
+  const currentIndex = prioritySequence.indexOf(props.task.priority);
   emit('priority-change', {
     id: props.task.id,
-    priority: prioritySequence[(index + 1) % prioritySequence.length],
+    priority: prioritySequence[(currentIndex + 1) % prioritySequence.length],
   });
 }
 </script>
@@ -57,7 +57,7 @@ function changePriority() {
         <h3 class="tf3-card-title">{{ task.title }}</h3>
         <StatusBadge :status="task.status" />
       </div>
-      <p class="tf3-card-description">{{ task.description }}</p>
+      <p class="tf3-card-description">{{ task.description || 'Без опису' }}</p>
       <div class="tf3-card-meta">
         <div class="tf3-meta-item">
           <span class="tf3-meta-label">Пріоритет:</span>
@@ -65,7 +65,7 @@ function changePriority() {
         </div>
         <div class="tf3-meta-date">Термін: {{ formattedDate }}</div>
       </div>
-      <div class="tf3-card-actions">
+      <div class="tf3-card-actions tf5-card-actions">
         <button
           type="button"
           class="tf3-action tf3-action--primary"
@@ -74,15 +74,23 @@ function changePriority() {
           {{ statusActionText }}
         </button>
         <button type="button" class="tf3-action" @click="changePriority">
-          Змінити пріоритет
+          Пріоритет
         </button>
         <button
-          v-if="editable"
+          v-if="showManagementActions"
           type="button"
           class="tf3-action"
           @click="emit('edit', task.id)"
         >
           Редагувати
+        </button>
+        <button
+          v-if="showManagementActions"
+          type="button"
+          class="tf3-action tf5-danger"
+          @click="emit('delete', task.id)"
+        >
+          Видалити
         </button>
       </div>
     </f7-card-content>
