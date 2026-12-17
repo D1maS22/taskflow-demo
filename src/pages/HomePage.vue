@@ -1,38 +1,21 @@
 <script setup>
-import { computed } from 'vue';
+import { storeToRefs } from 'pinia';
 import AppTabbar from '../components/AppTabbar.vue';
 import TaskCard from '../components/TaskCard.vue';
-import { taskState, setTaskStatus, setTaskPriority } from '../store/tasks';
+import ThemeToggle from '../components/ThemeToggle.vue';
+import { useTasksStore } from '../store/tasks';
+import { useProjectsStore } from '../store/projects';
 import '../css/task-components.css';
+import '../css/task-list.css';
 
-const totalTasks = computed(() => taskState.tasks.length);
-const todoTasks = computed(
-  () => taskState.tasks.filter((task) => task.status === 'todo').length
-);
-const progressTasks = computed(
-  () => taskState.tasks.filter((task) => task.status === 'progress').length
-);
-const completedTasks = computed(
-  () => taskState.tasks.filter((task) => task.status === 'done').length
-);
-const completionPercent = computed(() =>
-  totalTasks.value ? Math.round((completedTasks.value / totalTasks.value) * 100) : 0
-);
+const taskStore = useTasksStore();
+const projectStore = useProjectsStore();
 
-const activeTasks = computed(() => {
-  const order = { high: 0, medium: 1, low: 2 };
-  return taskState.tasks
-    .filter((task) => task.status !== 'done')
-    .sort((a, b) => order[a.priority] - order[b.priority])
-    .slice(0, 3);
-});
+const { totalTasks, completedTasks, progressTasks, activeTasks } = storeToRefs(taskStore);
+const { projectCount, projectStats } = storeToRefs(projectStore);
 
-function handleStatusChange(payload) {
-  setTaskStatus(payload);
-}
-
-function handlePriorityChange(payload) {
-  setTaskPriority(payload);
+function projectTitleFor(task) {
+  return projectStore.projectTitle(task.projectId);
 }
 </script>
 
@@ -40,7 +23,7 @@ function handlePriorityChange(payload) {
   <f7-page name="home" class="tf3-page">
     <f7-navbar title="TaskFlow">
       <f7-nav-right>
-        <f7-link href="/about/">Про застосунок</f7-link>
+        <ThemeToggle />
       </f7-nav-right>
     </f7-navbar>
 
@@ -48,20 +31,13 @@ function handlePriorityChange(payload) {
       <section class="tf3-hero">
         <div class="tf3-eyebrow">TASKFLOW / DASHBOARD</div>
         <h1>Панель керування</h1>
-        <p>
-          Контролюйте виконання завдань та їхні пріоритети. Прогрес виконання:
-          <strong>{{ completionPercent }}%</strong>.
-        </p>
+        <p>Контролюйте виконання завдань і пріоритети. Проєктів: {{ projectCount }}.</p>
       </section>
 
-      <section class="tf3-stat-grid">
+      <section class="tf3-stat-grid tf6-stat-grid">
         <div class="tf3-stat">
           <span class="tf3-stat-label">Усього завдань</span>
           <strong>{{ totalTasks }}</strong>
-        </div>
-        <div class="tf3-stat">
-          <span class="tf3-stat-label">Заплановано</span>
-          <strong>{{ todoTasks }}</strong>
         </div>
         <div class="tf3-stat">
           <span class="tf3-stat-label">У роботі</span>
@@ -70,6 +46,33 @@ function handlePriorityChange(payload) {
         <div class="tf3-stat">
           <span class="tf3-stat-label">Виконано</span>
           <strong>{{ completedTasks }}</strong>
+        </div>
+      </section>
+
+      <section class="tf5-panel tf6-overview-panel" aria-label="Стан проєктів">
+        <div class="tf3-section-heading">
+          <div>
+            <div class="tf3-eyebrow">PROJECTS OVERVIEW</div>
+            <h2>Прогрес за проєктами</h2>
+          </div>
+          <f7-button href="/tasks/" outline small>Керувати проєктами</f7-button>
+        </div>
+        <div class="tf6-project-cards">
+          <div v-for="project in projectStats" :key="project.id" class="tf6-project-card">
+            <div class="tf6-project-card-top">
+              <strong>{{ project.title }}</strong>
+              <span class="tf6-project-percent">{{ project.completionPercent }}%</span>
+            </div>
+            <div class="tf6-project-meta">
+              Невиконаних: {{ project.pendingCount }} · Усього: {{ project.taskCount }}
+            </div>
+            <div class="tf6-progress-bar">
+              <div
+                class="tf6-progress-fill"
+                :style="{ width: project.completionPercent + '%' }"
+              ></div>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -87,8 +90,10 @@ function handlePriorityChange(payload) {
             v-for="task in activeTasks"
             :key="task.id"
             :task="task"
-            @status-change="handleStatusChange"
-            @priority-change="handlePriorityChange"
+            :project-title="projectTitleFor(task)"
+            :show-management-actions="false"
+            @status-change="taskStore.setTaskStatus"
+            @priority-change="taskStore.setTaskPriority"
           />
         </div>
         <div v-else class="tf3-empty">Наразі всі завдання виконані.</div>

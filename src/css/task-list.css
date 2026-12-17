@@ -1,4 +1,4 @@
-/* Практична робота № 5 (2-8). Доповнення до наявних стилів TaskFlow. */
+/* Практичні роботи № 5–6 (2-8 / 2-9). Оформлення форм, фільтрів, проєктів і тем. */
 .tf3-action,
 .tf5-btn {
   width: auto;
@@ -7,16 +7,16 @@
 .tf5-panel {
   margin: 22px 0;
   padding: 20px;
-  border: 1px solid #28435f;
+  border: 1px solid var(--tf-surface-border);
   border-radius: 16px;
-  background: #13243a;
-  color: #edf4ff;
+  background: var(--tf-panel-bg);
+  color: var(--tf-text);
 }
 
 .tf5-panel h2 {
   margin: 0 0 18px;
   font-size: 19px;
-  color: #ffffff;
+  color: var(--tf-heading);
 }
 
 .tf5-form,
@@ -33,10 +33,11 @@
 }
 
 .tf5-form label,
-.tf5-controls-grid label {
+.tf5-controls-grid label,
+.tf6-project-form label {
   display: grid;
   gap: 7px;
-  color: #d7e4f5;
+  color: var(--tf-text);
   font-size: 13px;
   font-weight: 600;
 }
@@ -45,20 +46,21 @@
 .tf5-form textarea,
 .tf5-form select,
 .tf5-controls-grid input,
-.tf5-controls-grid select {
+.tf5-controls-grid select,
+.tf6-project-form input {
   box-sizing: border-box;
   display: block;
   width: 100%;
   min-width: 0;
   min-height: 42px;
   padding: 10px 12px;
-  border: 1px solid #39526f;
+  border: 1px solid var(--tf-input-border);
   border-radius: 9px;
-  background: #0c1728;
-  color: #f0f7ff;
+  background: var(--tf-input-bg);
+  color: var(--tf-input-text);
   font: inherit;
   outline-offset: 2px;
-  color-scheme: dark;
+  color-scheme: var(--tf-color-scheme);
 }
 
 .tf5-form textarea {
@@ -69,24 +71,8 @@
   grid-column: 1 / -1;
 }
 
-.tf5-search-row {
-  display: flex;
-  gap: 10px;
-  align-items: stretch;
-}
-
-.tf5-search-row input {
-  flex: 1;
-}
-
 .tf5-controls-footer {
   margin-top: 14px;
-}
-
-.tf5-counters {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
 }
 
 .tf5-actions,
@@ -102,10 +88,10 @@
   justify-content: center;
   min-height: 39px;
   padding: 9px 14px;
-  border: 1px solid #526c8c;
+  border: 1px solid var(--tf-btn-border);
   border-radius: 9px;
-  background: #203550;
-  color: #eff7ff;
+  background: var(--tf-btn-bg);
+  color: var(--tf-btn-text);
   font-family: inherit;
   font-size: 13px;
   cursor: pointer;
@@ -114,13 +100,13 @@
 }
 
 .tf5-btn--primary {
-  border-color: #39afe0;
-  background: #168fbd;
+  border-color: var(--tf-btn-primary-border);
+  background: var(--tf-btn-primary-bg);
   color: #ffffff;
 }
 
 .tf5-btn:hover {
-  filter: brightness(1.12);
+  filter: brightness(1.08);
 }
 
 .tf5-new {
@@ -128,7 +114,7 @@
 }
 
 .tf5-error {
-  margin: 0;
+  margin: 10px 0 0;
   padding: 10px 12px;
   border: 1px solid #d26d6d;
   border-radius: 8px;
@@ -136,26 +122,137 @@
   background: #572a35;
 }
 
+html.tf-theme-light .tf5-error {
+  color: #991b1b;
+  background: #fee2e2;
+  border-color: #fca5a5;
+}
+
 .tf5-danger {
   border-color: #b85d6a;
   color: #ffb6be;
 }
 
+html.tf-theme-light .tf5-danger {
+  border-color: #fca5a5;
+  color: #b91c1c;
+  background: #fef2f2;
+}
+
 .tf5-empty {
   padding: 26px;
-  border: 1px dashed #527090;
+  border: 1px dashed var(--tf-surface-border);
   border-radius: 14px;
   text-align: center;
-  color: #dae7f6;
+  color: var(--tf-muted);
 }
 
 .tf5-empty p {
   margin: 0 0 14px;
 }
 
+/* Нові стилі роботи № 6 (2-9): централізоване керування проєктами */
+.tf6-project-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.tf6-project-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 9px 12px;
+  border: 1px solid var(--tf-pill-border);
+  border-radius: 12px;
+  background: var(--tf-pill-bg);
+  color: var(--tf-pill-text);
+  font-size: 13px;
+}
+
+.tf6-project-pill strong {
+  min-width: 20px;
+  text-align: center;
+  color: var(--tf-accent);
+}
+
+.tf6-project-form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 12px;
+  max-width: 620px;
+}
+
+.tf6-project-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.tf6-project-card {
+  padding: 14px 16px;
+  border: 1px solid var(--tf-surface-border);
+  border-radius: 12px;
+  background: var(--tf-surface);
+}
+
+.tf6-project-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  color: var(--tf-heading);
+}
+
+.tf6-project-percent {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--tf-accent);
+}
+
+.tf6-project-meta {
+  margin-top: 6px;
+  font-size: 12px;
+  color: var(--tf-muted);
+}
+
+.tf6-progress-bar {
+  margin-top: 10px;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--tf-divider);
+  overflow: hidden;
+}
+
+.tf6-progress-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--tf-btn-primary-bg);
+  transition: width 0.25s ease;
+}
+
+.tf-about-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.tf-about-muted {
+  margin: 6px 0 0;
+  color: var(--tf-muted);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
 @media (max-width: 680px) {
   .tf5-form-grid,
-  .tf5-controls-grid {
+  .tf5-controls-grid,
+  .tf6-project-form,
+  .tf6-project-cards {
     grid-template-columns: 1fr;
   }
   .tf5-panel {
@@ -163,8 +260,5 @@
   }
   .tf5-search {
     grid-column: auto;
-  }
-  .tf5-search-row {
-    flex-direction: column;
   }
 }

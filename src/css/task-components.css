@@ -1,26 +1,111 @@
-/* Палітра TaskFlow */
+/* Палітра TaskFlow (темна тема за замовчуванням + підтримка світлої теми) */
+:root {
+  --tf-bg: #0b1423;
+  --tf-bar-bg: #101d31;
+  --tf-bar-border: #243952;
+  --tf-bar-text: #edf4ff;
+  --tf-bar-link: #58c7ef;
+  --tf-tab-muted: #8ba3bf;
+  --tf-text: #edf4ff;
+  --tf-heading: #ffffff;
+  --tf-muted: #aabbd0;
+  --tf-eyebrow: #58c7ef;
+  --tf-hero-bg: linear-gradient(135deg, #183451, #101d31 65%, #0d1728);
+  --tf-hero-border: #28435f;
+  --tf-surface: #142237;
+  --tf-panel-bg: #13243a;
+  --tf-surface-border: #2a405b;
+  --tf-divider: #293d54;
+  --tf-input-bg: #0c1728;
+  --tf-input-border: #39526f;
+  --tf-input-text: #f0f7ff;
+  --tf-btn-bg: #203550;
+  --tf-btn-border: #526c8c;
+  --tf-btn-text: #eff7ff;
+  --tf-btn-primary-bg: #168fbd;
+  --tf-btn-primary-border: #39afe0;
+  --tf-pill-bg: #1a344f;
+  --tf-pill-border: #385a7a;
+  --tf-pill-text: #e4f2ff;
+  --tf-accent: #71d7ff;
+  --tf-color-scheme: dark;
+}
+
+html.tf-theme-light {
+  --tf-bg: #f1f5f9;
+  --tf-bar-bg: #ffffff;
+  --tf-bar-border: #dbe3ee;
+  --tf-bar-text: #0f172a;
+  --tf-bar-link: #2563eb;
+  --tf-tab-muted: #64748b;
+  --tf-text: #0f172a;
+  --tf-heading: #0f172a;
+  --tf-muted: #475569;
+  --tf-eyebrow: #2563eb;
+  --tf-hero-bg: linear-gradient(135deg, #eff6ff, #ffffff 70%, #e0f2fe);
+  --tf-hero-border: #bfdbfe;
+  --tf-surface: #ffffff;
+  --tf-panel-bg: #ffffff;
+  --tf-surface-border: #dbe3ee;
+  --tf-divider: #e2e8f0;
+  --tf-input-bg: #f8fafc;
+  --tf-input-border: #cbd5e1;
+  --tf-input-text: #0f172a;
+  --tf-btn-bg: #f1f5f9;
+  --tf-btn-border: #cbd5e1;
+  --tf-btn-text: #1e293b;
+  --tf-btn-primary-bg: #2563eb;
+  --tf-btn-primary-border: #1d4ed8;
+  --tf-pill-bg: #eff6ff;
+  --tf-pill-border: #bfdbfe;
+  --tf-pill-text: #1e3a8a;
+  --tf-accent: #2563eb;
+  --tf-color-scheme: light;
+}
+
 .tf3-page {
-  --f7-page-bg-color: #0b1423;
-  --f7-navbar-bg-color: #101d31;
-  --f7-navbar-text-color: #edf4ff;
-  --f7-navbar-link-color: #58c7ef;
-  --f7-bars-bg-color: #101d31;
-  --f7-bars-text-color: #edf4ff;
-  --f7-bars-border-color: #243952;
-  background: #0b1423;
+  --f7-page-bg-color: var(--tf-bg);
+  --f7-navbar-bg-color: var(--tf-bar-bg);
+  --f7-navbar-text-color: var(--tf-bar-text);
+  --f7-navbar-link-color: var(--tf-bar-link);
+  --f7-bars-bg-color: var(--tf-bar-bg);
+  --f7-bars-text-color: var(--tf-bar-text);
+  --f7-bars-border-color: var(--tf-bar-border);
+  background: var(--tf-bg);
 }
 
 .tf3-page .app-tabbar.toolbar {
-  background: #101d31;
-  border-top: 1px solid #243952;
+  background: var(--tf-bar-bg);
+  border-top: 1px solid var(--tf-bar-border);
 }
 
 .tf3-page .app-tabbar .link {
-  color: #8ba3bf;
+  color: var(--tf-tab-muted);
 }
 
 .tf3-page .app-tabbar .app-link-active {
-  color: #58c7ef;
+  color: var(--tf-bar-link);
+}
+
+.tf-theme-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  width: auto;
+  padding: 6px 12px;
+  border: 1px solid var(--tf-surface-border);
+  border-radius: 999px;
+  background: var(--tf-surface);
+  color: var(--tf-bar-text);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.tf-theme-btn .icon {
+  font-size: 15px;
+  color: var(--tf-bar-link);
 }
 
 .tf3-container {
@@ -29,18 +114,18 @@
   max-width: 1180px;
   margin: 0 auto;
   padding: 20px 18px 110px;
-  color: #edf4ff;
+  color: var(--tf-text);
 }
 
 .tf3-hero {
   padding: 28px;
-  border: 1px solid #28435f;
+  border: 1px solid var(--tf-hero-border);
   border-radius: 18px;
-  background: linear-gradient(135deg, #183451, #101d31 65%, #0d1728);
+  background: var(--tf-hero-bg);
 }
 
 .tf3-eyebrow {
-  color: #58c7ef;
+  color: var(--tf-eyebrow);
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 1.5px;
@@ -49,19 +134,19 @@
 
 .tf3-hero h1 {
   margin: 12px 0;
-  color: #fff;
+  color: var(--tf-heading);
   font-size: 29px;
 }
 
 .tf3-hero p {
   margin: 0;
-  color: #adbed3;
+  color: var(--tf-muted);
   line-height: 1.6;
 }
 
 .tf3-stat-grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 14px;
   margin-top: 18px;
 }
@@ -71,18 +156,18 @@
   flex-direction: column;
   gap: 10px;
   padding: 22px;
-  border: 1px solid #263a52;
+  border: 1px solid var(--tf-surface-border);
   border-radius: 14px;
-  background: #142237;
+  background: var(--tf-surface);
 }
 
 .tf3-stat-label {
-  color: #aabed5;
+  color: var(--tf-muted);
   font-size: 13px;
 }
 
 .tf3-stat strong {
-  color: #fff;
+  color: var(--tf-heading);
   font-size: 32px;
 }
 
@@ -101,7 +186,7 @@
 
 .tf3-section-heading h2 {
   margin: 6px 0 0;
-  color: #f3f7ff;
+  color: var(--tf-heading);
   font-size: 21px;
 }
 
@@ -113,15 +198,15 @@
 }
 
 .tf3-task-card {
-  --f7-card-bg-color: #142237;
+  --f7-card-bg-color: var(--tf-surface);
   box-sizing: border-box;
   margin: 0;
   overflow: hidden;
-  border: 1px solid #2a405b;
+  border: 1px solid var(--tf-surface-border);
   border-radius: 15px;
-  background: #142237;
+  background: var(--tf-surface);
   box-shadow: none;
-  color: #eef5ff;
+  color: var(--tf-text);
 }
 
 .tf3-task-card .card-content {
@@ -140,14 +225,14 @@
   flex: 1;
   min-width: 170px;
   margin: 0;
-  color: #fff;
+  color: var(--tf-heading);
   font-size: 17px;
   line-height: 1.4;
 }
 
 .tf3-card-description {
   margin: 16px 0;
-  color: #aabbd0;
+  color: var(--tf-muted);
   font-size: 14px;
   line-height: 1.6;
 }
@@ -159,8 +244,8 @@
   flex-wrap: wrap;
   gap: 12px;
   padding: 14px 0;
-  border-top: 1px solid #293d54;
-  border-bottom: 1px solid #293d54;
+  border-top: 1px solid var(--tf-divider);
+  border-bottom: 1px solid var(--tf-divider);
 }
 
 .tf3-meta-item {
@@ -172,7 +257,7 @@
 
 .tf3-meta-label,
 .tf3-meta-date {
-  color: #aabbd0;
+  color: var(--tf-muted);
   font-size: 12px;
 }
 
@@ -224,6 +309,36 @@
   background: #62283b;
 }
 
+html.tf-theme-light .tf3-status--todo {
+  color: #1d4ed8;
+  background: #dbeafe;
+}
+
+html.tf-theme-light .tf3-status--progress {
+  color: #92400e;
+  background: #fef3c7;
+}
+
+html.tf-theme-light .tf3-status--done {
+  color: #166534;
+  background: #dcfce7;
+}
+
+html.tf-theme-light .tf3-priority--low {
+  color: #166534;
+  background: #dcfce7;
+}
+
+html.tf-theme-light .tf3-priority--medium {
+  color: #92400e;
+  background: #fef3c7;
+}
+
+html.tf-theme-light .tf3-priority--high {
+  color: #b91c1c;
+  background: #fee2e2;
+}
+
 .tf3-card-actions {
   display: flex;
   flex-wrap: wrap;
@@ -235,12 +350,13 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  width: auto;
   min-height: 38px;
   padding: 9px 13px;
-  border: 1px solid #365371;
+  border: 1px solid var(--tf-btn-border);
   border-radius: 9px;
-  background: #20344b;
-  color: #deebff;
+  background: var(--tf-btn-bg);
+  color: var(--tf-btn-text);
   font-family: inherit;
   font-size: 12px;
   font-weight: 600;
@@ -248,93 +364,41 @@
 }
 
 .tf3-action--primary {
-  border-color: #28789c;
-  background: #12668b;
+  border-color: var(--tf-btn-primary-border);
+  background: var(--tf-btn-primary-bg);
   color: #fff;
 }
 
 .tf3-action:hover {
-  background: #315474;
-}
-
-.tf3-action--primary:hover {
-  background: #1688b6;
+  filter: brightness(1.08);
 }
 
 .tf3-action:focus-visible,
-.tf3-filter-button:focus-visible {
-  outline: 2px solid #7fe0ff;
+.tf3-filter-button:focus-visible,
+.tf-theme-btn:focus-visible {
+  outline: 2px solid var(--tf-accent);
   outline-offset: 3px;
-}
-
-.tf3-filters {
-  display: flex;
-  flex-direction: column;
-  gap: 18px;
-  margin-top: 20px;
-  padding: 20px;
-  border: 1px solid #293e58;
-  border-radius: 14px;
-  background: #142237;
-}
-
-.tf3-filter-group {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.tf3-filter-title {
-  color: #d9e8fa;
-  font-size: 13px;
-  font-weight: 700;
-}
-
-.tf3-filter-buttons {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 9px;
-}
-
-.tf3-filter-button {
-  padding: 9px 15px;
-  border: 1px solid #334b67;
-  border-radius: 9px;
-  background: #1e3047;
-  color: #c7d8ee;
-  font-family: inherit;
-  font-size: 12px;
-  cursor: pointer;
-}
-
-.tf3-filter-button.is-active {
-  border-color: #35b4e5;
-  background: #125d83;
-  color: #fff;
 }
 
 .tf3-counter {
   padding: 7px 12px;
-  border: 1px solid #324b66;
+  border: 1px solid var(--tf-surface-border);
   border-radius: 9px;
-  color: #bcd0e9;
+  color: var(--tf-muted);
   font-size: 12px;
 }
 
 .tf3-empty {
   padding: 30px;
-  border: 1px dashed #38516d;
+  border: 1px dashed var(--tf-surface-border);
   border-radius: 12px;
-  color: #aebfd4;
+  color: var(--tf-muted);
   text-align: center;
 }
 
 @media (max-width: 740px) {
   .tf3-task-grid {
     grid-template-columns: 1fr;
-  }
-  .tf3-stat-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .tf3-hero {
     padding: 20px;

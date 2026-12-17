@@ -1,41 +1,52 @@
+<script setup>
+import AppTabbar from '../components/AppTabbar.vue';
+import ThemeToggle from '../components/ThemeToggle.vue';
+import '../css/task-components.css';
+import '../css/task-list.css';
+</script>
+
 <template>
-  <f7-page name="help">
-    <f7-navbar title="Довідка" back-link="Назад" />
+  <f7-page name="help" class="tf3-page">
+    <f7-navbar title="Довідка" back-link="Назад">
+      <f7-nav-right>
+        <ThemeToggle />
+      </f7-nav-right>
+    </f7-navbar>
 
-    <div class="app-content">
-      <div class="page-heading">
+    <div class="tf3-container">
+      <section class="tf3-hero">
+        <div class="tf3-eyebrow">TASKFLOW / HELP</div>
         <h1>Правила використання TaskFlow</h1>
-        <p>Коротка інструкція з навігації у застосунку</p>
-      </div>
+        <p>Коротка інструкція з керування завданнями, проєктами та оформленням.</p>
+      </section>
 
-      <div class="info-card">
-        <h3>1. Головна сторінка</h3>
-        <p>
-          Відображає зведену статистику за завданнями (усього, виконано, очікує виконання)
-          та три останні записи.
+      <section class="tf5-panel">
+        <h2>1. Панель керування («Головна»)</h2>
+        <p class="tf-about-muted">
+          Показує загальну статистику завдань, зведення прогресу за кожним проєктом у відсотках
+          та три найпріоритетніші невиконані завдання. Зміна статусу чи пріоритету миттєво
+          синхронізується з іншими вкладками через Pinia.
         </p>
-      </div>
+      </section>
 
-      <div class="info-card">
-        <h3>2. Розділ «Завдання»</h3>
-        <p>
-          Містить повний перелік поточних завдань із детальним описом і статусом виконання.
+      <section class="tf5-panel">
+        <h2>2. Проєкти та завдання («Мої завдання»)</h2>
+        <p class="tf-about-muted">
+          Створюйте власні проєкти (3–40 символів, без дублікатів), додавайте й редагуйте
+          завдання з прив’язкою до проєкту, видаляйте записи з підтвердженням, шукайте за назвою
+          й описом, комбінуйте фільтри та перемикайте режими сортування.
         </p>
-      </div>
+      </section>
 
-      <div class="info-card">
-        <h3>3. Нижня панель навігації</h3>
-        <p>
-          Дозволяє миттєво перемикатися між розділами «Головна», «Завдання» та «Про застосунок»
-          із підсвічуванням активної вкладки.
+      <section class="tf5-panel">
+        <h2>3. Темна та світла теми</h2>
+        <p class="tf-about-muted">
+          Кнопка у верхньому правому куті будь-якого екрана та перемикач у розділі «Про застосунок»
+          миттєво змінюють кольорову тему всього інтерфейсу TaskFlow.
         </p>
-      </div>
+      </section>
     </div>
 
     <AppTabbar active="about" />
   </f7-page>
 </template>
-
-<script setup>
-import AppTabbar from '../components/AppTabbar.vue';
-</script>

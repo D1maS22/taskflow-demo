@@ -5,7 +5,8 @@ import PriorityBadge from './PriorityBadge.vue';
 
 const props = defineProps({
   task: { type: Object, required: true },
-  showManagementActions: { type: Boolean, default: false },
+  projectTitle: { type: String, default: 'Загальні' },
+  showManagementActions: { type: Boolean, default: true },
 });
 
 const emit = defineEmits(['status-change', 'priority-change', 'edit', 'delete']);
@@ -64,6 +65,7 @@ function changePriority() {
           <PriorityBadge :priority="task.priority" />
         </div>
         <div class="tf3-meta-date">Термін: {{ formattedDate }}</div>
+        <div class="tf3-meta-date">Проєкт: {{ projectTitle }}</div>
       </div>
       <div class="tf3-card-actions tf5-card-actions">
         <button
